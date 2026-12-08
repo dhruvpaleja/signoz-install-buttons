@@ -1,0 +1,20 @@
+# SigNoz/signoz-railway-template: pin every image so a deploy today and a deploy next week run the same thing
+--- a/deployment/signoz/Dockerfile
++++ b/deployment/signoz/Dockerfile
+-FROM signoz/signoz:latest
++FROM signoz/signoz:v0.153.0
+--- a/deployment/ingester/Dockerfile
++++ b/deployment/ingester/Dockerfile
+-FROM signoz/signoz-otel-collector:latest
++FROM signoz/signoz-otel-collector:v0.166.0
+--- a/deployment/telemetrystore-migrator/Dockerfile
++++ b/deployment/telemetrystore-migrator/Dockerfile
+-FROM signoz/signoz-otel-collector:latest
++FROM signoz/signoz-otel-collector:v0.166.0
+--- a/clickhouse/Dockerfile.clickhouse
++++ b/clickhouse/Dockerfile.clickhouse
+-FROM clickhouse/clickhouse-server:25.5.6
++FROM clickhouse/clickhouse-server:25.12.5
+# (signoz/Dockerfile.signoz and signoz/Dockerfile.otel look like the old layout; delete them
+#  if nothing in railway.json points at them, so there is one source of truth.)
+# Then ask Railway to mark the template verified: it is published from SigNoz's own repo.

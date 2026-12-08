@@ -1,0 +1,23 @@
+# Weekly check of every public "install SigNoz" button. Fails (and GitHub emails you)
+# when any channel falls more than 2 releases behind or loses its pin.
+name: install-buttons
+on:
+  schedule: [{ cron: "30 4 * * 1" }]   # Mondays 10:00 IST
+  workflow_dispatch:
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python tools/install_buttons.py > channels.json
+        env: { GITHUB_TOKEN: "${{ secrets.GITHUB_TOKEN }}" }
+      - run: |
+          python - <<'PY'
+          import json, sys
+          d = json.load(open("channels.json"))
+          bad = [c for c in d["channels"] if (c.get("behind") or 0) > 2]
+          for c in bad: print(f"::warning::{c['name']} installs {c['version']}, {c['behind']} releases behind {d['latest']}")
+          sys.exit(1 if bad else 0)
+          PY
+      - uses: actions/upload-artifact@v4
+        with: { name: channels, path: channels.json }

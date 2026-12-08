@@ -1,0 +1,9 @@
+# Put this file at the root of the chart repository served at https://charts.signoz.io
+# (next to index.yaml). Artifact Hub reads it on its next scan and shows the
+# "Verified Publisher" badge on every SigNoz chart.
+# repositoryID is SigNoz's own repo ID on Artifact Hub, read from its public API on 8 Dec 2026.
+repositoryID: 49346709-35d7-47ad-b855-7d6923157814
+# Optional: list the Artifact Hub accounts that should be able to claim the repo.
+# owners:
+#   - name: SigNoz
+#     email: <the email on SigNoz's Artifact Hub account>

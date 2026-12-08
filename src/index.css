@@ -1,0 +1,40 @@
+@import "tailwindcss";
+
+@font-face { font-family: "Inter"; src: url("./fonts/inter.woff2") format("woff2"); font-weight: 300 800; font-display: swap; }
+@font-face { font-family: "JMono"; src: url("./fonts/mono.woff2") format("woff2"); font-weight: 400 600; font-display: swap; }
+
+@theme {
+  --font-sans: "Inter", system-ui, sans-serif;
+  --font-mono: "JMono", ui-monospace, monospace;
+  --color-void: #0a0c10;
+  --color-ink: #121317;
+  --color-slab: #1a1c22;
+  --color-edge: #23262e;
+  --color-line: #2e323b;
+  --color-snow: #eceef2;
+  --color-mist: #adb4c2;
+  --color-fog: #8b909a;
+  --color-robin: #4e74f8;
+  --color-robin2: #8aa7fb;
+  --color-cherry: #e5484d;
+  --color-amber: #f5a623;
+  --color-forest: #2bb673;
+}
+
+html { background: var(--color-void); color: var(--color-snow); -webkit-font-smoothing: antialiased; }
+body { font-family: var(--font-sans); overflow-x: hidden; }
+::selection { background: #4e74f855; }
+
+.kin { font-weight: 700; letter-spacing: -0.05em; line-height: 0.95; }
+.mono { font-family: var(--font-mono); }
+.grid-bg { background-image: linear-gradient(#ffffff08 1px, transparent 1px), linear-gradient(90deg, #ffffff08 1px, transparent 1px); background-size: 48px 48px; }
+
+.btn { display: inline-flex; align-items: center; gap: .5rem; border-radius: 3px; padding: .75rem 1.1rem; font-weight: 600; font-size: 15px; transition: transform .2s, background .2s; }
+.btn:hover { transform: translateY(-1px); }
+
+@keyframes marq { to { transform: translateX(-50%); } }
+.marq { animation: marq 70s linear infinite; }
+.marq:hover { animation-play-state: paused; }
+@keyframes pulse2 { 0%,100% { opacity: 1 } 50% { opacity: .35 } }
+.blip { animation: pulse2 1.6s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) { .marq, .blip { animation: none; } }

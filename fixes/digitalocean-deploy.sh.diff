@@ -1,0 +1,18 @@
+--- a/stacks/signoz/deploy.sh   (digitalocean/marketplace-kubernetes)
++++ b/stacks/signoz/deploy.sh
+@@
+ STACK="signoz"
+ CHART="signoz/signoz"
+-CHART_VERSION="0.86.0"
++CHART_VERSION="1.0.1"
+ NAMESPACE="signoz"
+@@
+ else
+-  # use github hosted master version of values.yml
+-  values="https://raw.githubusercontent.com/SigNoz/charts/refs/heads/main/charts/signoz/values.yaml"
++  # use the values.yaml that belongs to the pinned chart, not whatever is on main today
++  values="https://raw.githubusercontent.com/SigNoz/charts/refs/tags/signoz-${CHART_VERSION}/charts/signoz/values.yaml"
+ fi
+# Today the marketplace path installs chart 0.86.0 (SigNoz v0.89.0, July 2025)
+# with the values file of chart 1.0.1. Pinning both to one tag means the two always match.
+# 1.0.x is a major chart bump: do one test install on a fresh DOKS cluster before opening the PR.
